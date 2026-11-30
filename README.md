@@ -370,29 +370,32 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 
 <p align="center">
   <img src="Images/geometry.jpeg" width="45%">
-  <img src="Images/fem.jpeg" width="45%">
+  <img src="Images/fem.jpeg" width="40%">
 </p>
 
 ### Gaussian Process Reconstruction and Active Learning
 
 <p align="center">
-  <img src="Images/gp2.jpeg" width="25%">
-  <img src="Images/gp3.jpeg" width="25%">
-  <img src="Images/gp4.jpeg" width="25%">
-  <img src="Images/gp5.jpeg" width="25%">
+  <img src="Images/gp2.jpeg" width="30%">
+  <img src="Images/gp3.jpeg" width="30%">
+  <img src="Images/gp4.jpeg" width="30%">
 </p>
 
 <p align="center">
-  <img src="Images/gp6.jpeg" width="25%">
-  <img src="Images/gp7.jpeg" width="25%">
-  <img src="Images/gp8.jpeg" width="25%">
-  <img src="Images/gp9.jpeg" width="25%">
+  <img src="Images/gp5.jpeg" width="30%">
+  <img src="Images/gp6.jpeg" width="30%">
+  <img src="Images/gp7.jpeg" width="30%">
 </p>
 
 <p align="center">
-  <img src="Images/gp10.jpeg" width="25%">
-  <img src="Images/gp11.jpeg" width="25%">
-  <img src="Images/gp12.jpeg" width="25%">
+  <img src="Images/gp8.jpeg" width="30%">
+  <img src="Images/gp9.jpeg" width="30%">
+  <img src="Images/gp10.jpeg" width="30%">
+</p>
+
+<p align="center">
+  <img src="Images/gp11.jpeg" width="30%">
+  <img src="Images/gp12.jpeg" width="30%">
 </p>
 
 ### Convergence
