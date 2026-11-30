@@ -44,10 +44,9 @@ $-\nabla\cdot(k\nabla T)=q$
 
 where:
 
-- $T$ is the temperature field;
-- $k$ is the thermal conductivity;
-- $q$ represents the heat source;
-- $\Omega$ is the mirror domain.
+- $T$ is the temperature field.
+- $k$ is the thermal conductivity.
+- $q$ represents the heat source.
 
 Boundary conditions are applied to represent simplified thermal constraints on the mirror.
 
@@ -63,8 +62,8 @@ $q(x,y)=\sum_{i=1}^{2} q_{0,i}\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}
 
 where:
 
-- $(x_i,y_i)$ is the centre of source $i$;
-- $q_{0,i}$ is its amplitude;
+- $(x_i,y_i)$ is the centre of source $i$.
+- $q_{0,i}$ is its amplitude.
 - $\sigma_i$ controls its spatial spread.
 
 The different source amplitudes produce an asymmetric temperature distribution, allowing the reconstruction method to be tested on a non-uniform field.
