@@ -1,9 +1,39 @@
 Number of boundaries (Square)
-4
+36
 Line	Condition	Value(fx,fy)
-1	1	 	0.0d0 ................
-2	1 		0.0d0 ................T
-3	2		100.0d0 ................ T
-4	3		0.0d0 ................Newmann zero
-
-
+1	2	 	0.0d0 ................ zero Newmann 
+2	2	 	0.0d0 ................ zero Newmann
+3	2	 	0.0d0 ................ zero Newmann
+4	2	 	0.0d0 ................ zero Newmann
+5	2	 	0.0d0 ................ zero Newmann
+6	2	 	0.0d0 ................ zero Newmann
+7	2	 	0.0d0 ................ zero Newmann
+8	2	 	0.0d0 ................ zero Newmann
+9	2	 	0.0d0 ................ zero Newmann
+10	2	 	0.0d0 ................ zero Newmann
+11	2	 	0.0d0 ................ zero Newmann
+12	2	 	0.0d0 ................ zero Newmann
+13	2	 	0.0d0 ................ zero Newmann
+14	2	 	0.0d0 ................ zero Newmann
+15	2	 	0.0d0 ................ zero Newmann
+16	2	 	0.0d0 ................ zero Newmann
+17	2	 	0.0d0 ................ zero Newmann
+18	2	 	0.0d0 ................ zero Newmann
+19	2	 	0.0d0 ................ zero Newmann
+20	2	 	0.0d0 ................ zero Newmann
+21	2	 	0.0d0 ................ zero Newmann
+22	2	 	0.0d0 ................ zero Newmann
+23	2	 	0.0d0 ................ zero Newmann
+24	2	 	0.0d0 ................ zero Newmann
+25	2	 	0.0d0 ................ zero Newmann
+26	2	 	0.0d0 ................ zero Newmann
+27	2	 	0.0d0 ................ zero Newmann
+28	2	 	0.0d0 ................ zero Newmann
+29	2	 	0.0d0 ................ zero Newmann
+30	2	 	0.0d0 ................ zero Newmann
+31	1	 	40.0 ................ Dirichlet
+32	1	 	40.0 ................ Dirichlet
+33	1	 	40.0 ................ Dirichlet
+34	1	 	40.0 ................ Dirichlet
+35	1	 	40.0 ................ Dirichlet
+36	1	 	40.0 ................ Dirichlet
