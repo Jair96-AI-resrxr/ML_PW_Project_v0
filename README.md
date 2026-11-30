@@ -65,7 +65,7 @@ where:
 
 - $(x_i,y_i)$ is the centre of source $i$;
 - $q_{0,i}$ is its amplitude;
-- $\sigma_i$ controls its spatial spread.
+- $\sigma_i $ controls its spatial spread.
 
 The different source amplitudes produce an asymmetric temperature distribution, allowing the reconstruction method to be tested on a non-uniform field.
 
@@ -88,6 +88,7 @@ A small set of nodes is initially selected from the FEM mesh.
 At these locations, the corresponding FEM temperatures are extracted and supplied to the Gaussian Process model.
 
 The initial dataset is defined as:
+$ D  = \frac{1}{2} $
 
 $ \mathcal{D}_0 $
 
