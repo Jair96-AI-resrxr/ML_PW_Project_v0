@@ -39,8 +39,9 @@ The geometry and mesh are generated using Gmsh.
 
 The temperature distribution is modelled by the steady-state heat equation:
 
-
-$-\nabla\cdot(k\nabla T)=q$
+$$
+-\nabla\cdot(k\nabla T)=q
+$$
 
 where:
 
@@ -58,7 +59,9 @@ Two spatially localised heat sources are introduced to generate a non-symmetric 
 
 The source distribution is modelled using Gaussian functions:
 
-$q(x,y)=\sum_{i=1}^{2} q_{0,i}\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}\right)$
+$$
+q(x,y)=\sum_{i=1}^{2} q_{0,i}\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}\right)
+$$
 
 where:
 
@@ -152,7 +155,9 @@ The acquisition strategy is designed to reduce uncertainty in the spatially aver
 
 For a candidate observation at node $j$, the uncertainty-reduction acquisition function is:
 
-$\alpha(j)= \frac{Cov(\overline T,T_j|\mathcal D)^2}{Var(T_j|\mathcal D)}$
+$$
+\alpha(j)= \frac{Cov(\overline T,T_j|\mathcal D)^2}{Var(T_j|\mathcal D)}
+$$
 
 for noiseless observations and fixed GP hyperparameters.
 
