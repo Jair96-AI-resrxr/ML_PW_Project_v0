@@ -89,7 +89,7 @@ At these locations, the corresponding FEM temperatures are extracted and supplie
 
 The initial dataset is defined as: $`\mathcal{D}_0=(\mathbf{x}_i,T_i)_{i=1}^{N_0}`$
 
-where $\mathbf{x}_i$ denotes the spatial location of observation $i$, and $T_i$ is its corresponding temperature.
+where $\mathbf{x}_i$ denotes the spatial location of observation $(x_i,y_i)$, and $T_i$ is its corresponding temperature.
 
 The initial observation locations provide the starting point for the iterative learning process.
 
@@ -123,7 +123,7 @@ In addition to reconstructing the temperature field, the project aims to estimat
 
 The quantity of interest is:
 
-$ \bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x} $
+$\bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x} $
 
 where $A_\Omega$ is the area of the mirror domain.
 
@@ -131,7 +131,7 @@ Since the temperature field is modelled as a Gaussian process, its integral is a
 
 The posterior estimate of the domain-averaged temperature is:
 
-$ \bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
+$\bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
 
 The FEM mesh is used to numerically evaluate the integration weights, allowing the GP posterior to be integrated over the computational domain.
 
@@ -149,14 +149,13 @@ The acquisition strategy is designed to reduce uncertainty in the spatially aver
 
 For a candidate observation at node $j$, the uncertainty-reduction acquisition function is:
 
-$\alpha(j)= \frac{\operatorname{Cov}(\bar T,T_j|\mathcal D)^2}{
-                 \operatorname{Var}(T_j|\mathcal D)}$
+$\alpha(j)= \frac{\operatorname{Cov}(\bar T,T_j|\mathcal D)^2}{\operatorname{Var}(T_j|\mathcal D)}$
 
 for noiseless observations and fixed GP hyperparameters.
 
 The next observation is selected as:
 
-$ j_{\mathrm{next}}= \arg\max_{j\notin\mathcal{O}}\alpha(j) $
+$j_{\mathrm{next}}= \arg\max_{j\notin\mathcal{O}}\alpha(j) $
 
 where $\mathcal{O}$ is the set of nodes already observed.
 
