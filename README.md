@@ -401,7 +401,7 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 ### Convergence
 
 <p align="center">
-  <img src="Images/error.png" width="700">
+  <img src="Images/error.png" width="500">
 </p>
 
 ---
