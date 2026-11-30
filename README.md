@@ -65,7 +65,7 @@ where:
 
 - $(x_i,y_i)$ is the centre of source $i$;
 - $q_{0,i}$ is its amplitude;
-- ${\sigma}_i $ controls its spatial spread.
+- ${\sigma } $ controls its spatial spread.
 
 The different source amplitudes produce an asymmetric temperature distribution, allowing the reconstruction method to be tested on a non-uniform field.
 
