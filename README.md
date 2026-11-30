@@ -369,30 +369,30 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 ### Mirror Geometry and FEM Reference Temperature Field
 
 <p align="center">
-  <img src="Images/geometry.png" width="45%">
-  <img src="Images/fem.png" width="45%">
+  <img src="Images/geometry.jpeg" width="45%">
+  <img src="Images/fem.jpeg" width="45%">
 </p>
 
 ### Gaussian Process Reconstruction and Active Learning
 
 <p align="center">
-  <img src="Images/gp2.png" width="25%">
-  <img src="Images/gp3.png" width="25%">
-  <img src="Images/gp4.png" width="25%">
-  <img src="Images/gp5.png" width="25%">
+  <img src="Images/gp2.jpeg" width="25%">
+  <img src="Images/gp3.jpeg" width="25%">
+  <img src="Images/gp4.jpeg" width="25%">
+  <img src="Images/gp5.jpeg" width="25%">
 </p>
 
 <p align="center">
-  <img src="Images/gp6.png" width="25%">
-  <img src="Images/gp7.png" width="25%">
-  <img src="Images/gp8.png" width="25%">
-  <img src="Images/gp9.png" width="25%">
+  <img src="Images/gp6.jpeg" width="25%">
+  <img src="Images/gp7.jpeg" width="25%">
+  <img src="Images/gp8.jpeg" width="25%">
+  <img src="Images/gp9.jpeg" width="25%">
 </p>
 
 <p align="center">
-  <img src="Images/gp10.png" width="25%">
-  <img src="Images/gp11.png" width="25%">
-  <img src="Images/gp12.png" width="25%">
+  <img src="Images/gp10.jpeg" width="25%">
+  <img src="Images/gp11.jpeg" width="25%">
+  <img src="Images/gp12.jpeg" width="25%">
 </p>
 
 ### Convergence
