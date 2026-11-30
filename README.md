@@ -135,7 +135,7 @@ where $A_\Omega$ is the area of the mirror domain.
 
 Since the temperature field is modelled as a Gaussian process, its integral is also a Gaussian random variable. Bayesian quadrature uses the GP posterior to estimate the integral and quantify its uncertainty.
 
-The posterior estimate of the domain-averaged temperature is: $\overline T|\mathcal D \sim \mathcal{N} \left( \mu_{\overline T} \sigma_{\overline T}^2 \right) $
+The posterior estimate of the domain-averaged temperature is: $\overline T|\mathcal D \sim \mathcal{N} \left( \mu_{\overline T} , \sigma_{\overline T}^2 \right) $
 
 The FEM mesh is used to numerically evaluate the integration weights, allowing the GP posterior to be integrated over the computational domain.
 
