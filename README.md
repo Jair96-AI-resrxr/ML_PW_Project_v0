@@ -88,7 +88,7 @@ A small set of nodes is initially selected from the FEM mesh.
 At these locations, the corresponding FEM temperatures are extracted and supplied to the Gaussian Process model.
 
 The initial dataset is defined as:
-$ D  = \frac{1}{2} $
+$D  = \frac{1}{2} $
 
 $ \mathcal{D}_0 $
 
