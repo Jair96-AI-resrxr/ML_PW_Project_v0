@@ -128,14 +128,14 @@ In addition to reconstructing the temperature field, the project aims to estimat
 The quantity of interest is:
 
 $$
-\bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x}
+\overline{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x}
 $$
 
 where $A_\Omega$ is the area of the mirror domain.
 
 Since the temperature field is modelled as a Gaussian process, its integral is also a Gaussian random variable. Bayesian quadrature uses the GP posterior to estimate the integral and quantify its uncertainty.
 
-The posterior estimate of the domain-averaged temperature is: $\bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
+The posterior estimate of the domain-averaged temperature is: $\overline T|\mathcal D \sim \mathcal{N} \left( \mu_{\overline T} \sigma_{\overline T}^2 \right) $
 
 The FEM mesh is used to numerically evaluate the integration weights, allowing the GP posterior to be integrated over the computational domain.
 
@@ -153,7 +153,7 @@ The acquisition strategy is designed to reduce uncertainty in the spatially aver
 
 For a candidate observation at node $j$, the uncertainty-reduction acquisition function is:
 
-$\alpha(j)= \frac{Cov(\bar T,T_j|\mathcal D)^2}{Var(T_j|\mathcal D)}$
+$\alpha(j)= \frac{Cov(\overline T,T_j|\mathcal D)^2}{Var(T_j|\mathcal D)}$
 
 for noiseless observations and fixed GP hyperparameters.
 
