@@ -123,7 +123,9 @@ In addition to reconstructing the temperature field, the project aims to estimat
 
 The quantity of interest is:
 
-$\bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x} $
+$$
+\bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x}
+$$
 
 where $A_\Omega$ is the area of the mirror domain.
 
