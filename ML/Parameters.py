@@ -12,39 +12,21 @@ shi = np.array([1.0 / 3.0])
 eta = np.array([1.0 / 3.0])
 w = np.array([1.0])
 
-# Read the number of nodes and elements
-with open("../FEM/output_mesh/num_nodes.dat", "r") as f:
-    nodes = int(f.readline().strip())
-with open("../FEM/output_mesh/num_elements.dat", "r") as f:
-    nelements = int(f.readline().strip())
-
-# Read the mean temperature from FEM simulation
-with open("../FEM/Result/Tmean.dat", "r") as f:
-    yrefFEM = float(f.readline().strip())
-
-# Read the matrix of elements
-elements = np.loadtxt('../FEM/output_mesh/elements.dat', dtype=int)
-elements = np.atleast_2d(elements)
-
-# Read the matrix of coordinates
-coords = np.loadtxt('../FEM/output_mesh/coords.dat')
-coords = np.atleast_2d(coords)
-
 # Total area of domain
-area = 0.1**2 
+area = 27.161328 # This is the area (m^2) of the telescope mirror :D
 
 # --------------------------------
 # --------------------------------
 # You can PLAY with this parameters!
 
 # Input points (Initial observations)
-p_input = 10 # Number of random points in the domain 
+p_input = 2 # Number of random points in the domain 
 
 # theta --> [var,l,noise_std]
 # var: variance of the data 
 # l: Length Scale of the kernels (has to do with the dimensions of the square!)
 # noise_std: The noise we add when we compute the GP posterior
-theta = np.array([1.0,0.03,1e-4])
+theta = np.array([1.0,6.0,5e-3])
 
 # Kernel: You can choose these names
          # rbf
@@ -58,5 +40,5 @@ KernelName = "matern32"
 # Convergence criteria
 # The loop in Main is going to stop when std_yref (see Main) reaches this value
 # std_yref: standard deviation of the reference output (mean temperature)
-tolerance = 0.003
+tolerance = 0.003 #0.003
 

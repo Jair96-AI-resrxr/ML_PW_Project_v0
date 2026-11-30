@@ -1,5 +1,6 @@
 import numpy as np
-from Parameters import nodes,nelements,elements,coords,nod_e,shi,eta,w,area
+from Parameters import nod_e,shi,eta,w,area
+from LoadData import nodes,nelements,elements,coords
 from NShiEta import Nfunc
 from DetJacobian import detJ
 

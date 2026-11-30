@@ -1,5 +1,5 @@
 import numpy as np
-from Parameters import nodes
+from LoadData import nodes
 
 def Acquisition(b,var_pos,obs):
     # b: Integral vector from Bayesian cuadrature

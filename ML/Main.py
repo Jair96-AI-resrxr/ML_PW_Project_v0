@@ -10,12 +10,14 @@ paraview
 import numpy as np
 import numpy as np
 import matplotlib.pyplot as plt
-from Parameters import p_input,coords,yrefFEM,KernelName,tolerance
+from Parameters import p_input,KernelName,tolerance
+from LoadData import coords,yrefFEM
 from InitialObservations import InitialData
 from GPPosterior import MyGP_pos
 from VTKFile import WriteVTK
 from BayesianCuadrature import PosteriorAvg
 from AcquisitionFunction import Acquisition
+from Write import WriteData
 
 
 x_star,y_star,x,y,obs = InitialData(p_input)
@@ -26,6 +28,7 @@ x_star,y_star,x,y,obs = InitialData(p_input)
 # y_star: Complete output space (T)
 # obs: Indices of initial observations
 
+x_star = np.vstack((x_star))
 x = np.vstack((x))
 print("Initial set of inputs")
 print(x)
@@ -48,7 +51,7 @@ while(std_yref > tolerance):
     VTKfilename = f"Results/GPpos{i}.vtk"
 
     # Write the posterior in a VTK file
-    WriteVTK(x_star,mu,VTKfilename)
+    WriteVTK(x_star,mu,VTKfilename,obs)
 
     # Compute the posterior mean and variance of the integral of the output
     mu_yref,var_yref,b = PosteriorAvg(mu,var)
@@ -79,8 +82,10 @@ while(std_yref > tolerance):
 
     # Compute the absolute error of the reference output
     error_yref.append(abs(mu_yref - yrefFEM))
-    
 
+# Export some reulsts in data files
+WriteData(x_star,obs,error_yref)
+    
 # Let's plot the error
 plt.plot(error_yref)
 plt.xlabel('Iterations')
