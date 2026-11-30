@@ -101,13 +101,17 @@ Gaussian Process regression is used to infer the temperature field from the avai
 
 The temperature field is modelled as a Gaussian process:
 
-$f(\mathbf{x})\sim \mathcal{GP}\left(m(\mathbf{x}),k(\mathbf{x},\mathbf{x}')\right) $
+$$
+f(\mathbf{x})\sim \mathcal{GP}\left(m(\mathbf{x}),k(\mathbf{x},\mathbf{x}')\right)
+$$
 
 where $m(\mathbf{x})$ is the mean function and $k(\mathbf{x},\mathbf{x}')$ is the covariance kernel.
 
 Given observations $\mathcal{D}$, the GP provides a posterior distribution at unobserved locations:
 
-$f_{\ast}|\mathcal{D} \sim \mathcal{N}(\mu_{\ast},K_{\ast})$
+$$
+f_{\ast}|\mathcal{D} \sim \mathcal{N}(\mu_{\ast},K_{\ast})
+$$
 
 The posterior mean provides the reconstructed temperature field, while the posterior covariance quantifies the associated uncertainty.
 
@@ -131,9 +135,7 @@ where $A_\Omega$ is the area of the mirror domain.
 
 Since the temperature field is modelled as a Gaussian process, its integral is also a Gaussian random variable. Bayesian quadrature uses the GP posterior to estimate the integral and quantify its uncertainty.
 
-The posterior estimate of the domain-averaged temperature is:
-
-$\bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
+The posterior estimate of the domain-averaged temperature is: $\bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
 
 The FEM mesh is used to numerically evaluate the integration weights, allowing the GP posterior to be integrated over the computational domain.
 
@@ -151,13 +153,11 @@ The acquisition strategy is designed to reduce uncertainty in the spatially aver
 
 For a candidate observation at node $j$, the uncertainty-reduction acquisition function is:
 
-$\alpha(j)= \frac{\operatorname{Cov}(\bar T,T_j|\mathcal D)^2}{\operatorname{Var}(T_j|\mathcal D)}$
+$\alpha(j)= \frac{Cov(\bar T,T_j|\mathcal D)^2}{Var(T_j|\mathcal D)}$
 
 for noiseless observations and fixed GP hyperparameters.
 
-The next observation is selected as:
-
-$j_{\mathrm{next}}= \arg\max_{j\notin\mathcal{O}}\alpha(j) $
+The next observation is selected as: $j_{\mathrm{next}}= \arg\max_{j\notin\mathcal{O}}\alpha(j) $
 
 where $\mathcal{O}$ is the set of nodes already observed.
 
