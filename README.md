@@ -89,10 +89,10 @@ At these locations, the corresponding FEM temperatures are extracted and supplie
 
 The initial dataset is defined as:
 $\mathcal{D}_0$
+
 $(\mathbf{x}_i,T_i)$
 
-
-$(\mathbf{x}_i,T_i)_{i=1}$
+${(\mathbf{x}_i,T_i)}_{i=1}$
 
 $\mathcal{D}_0=(\mathbf{x}_i,T_i)_{i=1}^{N_0}$
 
