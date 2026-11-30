@@ -39,23 +39,15 @@ The geometry and mesh are generated using Gmsh.
 
 The temperature distribution is modelled by the steady-state heat equation:
 
-\[
--\nabla\cdot(k\nabla T)=q
-\qquad \text{in }\Omega,
-\]
+
+$-\nabla\cdot(k\nabla T)=q$
 
 where:
 
-- \(T\) is the temperature field;
-- \(k\) is the thermal conductivity;
-- \(q\) represents the heat source;
-- \(\Omega\) is the mirror domain.
-
-For constant thermal conductivity, this reduces to:
-
-\[
--k\nabla^2 T=q.
-\]
+- $T$ is the temperature field;
+- $k$ is the thermal conductivity;
+- $q$ represents the heat source;
+- $\Omega$ is the mirror domain.
 
 Boundary conditions are applied to represent simplified thermal constraints on the mirror.
 
@@ -67,18 +59,13 @@ Two spatially localised heat sources are introduced to generate a non-symmetric 
 
 The source distribution is modelled using Gaussian functions:
 
-\[
-q(x,y)=\sum_{i=1}^{2}
-q_{0,i}\exp\left(
--\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}
-\right),
-\]
+$q(x,y)=\sum_{i=1}^{2} q_{0,i}\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}\right)$
 
 where:
 
-- \((x_i,y_i)\) is the centre of source \(i\);
-- \(q_{0,i}\) is its amplitude;
-- \(\sigma_i\) controls its spatial spread.
+- $(x_i,y_i)$ is the centre of source $i$;
+- $q_{0,i}$ is its amplitude;
+- $\sigma_i$ controls its spatial spread.
 
 The different source amplitudes produce an asymmetric temperature distribution, allowing the reconstruction method to be tested on a non-uniform field.
 
@@ -102,12 +89,9 @@ At these locations, the corresponding FEM temperatures are extracted and supplie
 
 The initial dataset is defined as:
 
-\[
-\mathcal{D}_0 =
-\{(\mathbf{x}_i,T_i)\}_{i=1}^{N_0},
-\]
+$\mathcal{D}_0 = \{(\mathbf{x}_i,T_i)\}_{i=1}^{N_0} $
 
-where \(\mathbf{x}_i\) denotes the spatial location of observation \(i\), and \(T_i\) is its corresponding temperature.
+where $\mathbf{x}_i$ denotes the spatial location of observation $i$, and $T_i$ is its corresponding temperature.
 
 The initial observation locations provide the starting point for the iterative learning process.
 
@@ -119,20 +103,13 @@ Gaussian Process regression is used to infer the temperature field from the avai
 
 The temperature field is modelled as a Gaussian process:
 
-\[
-f(\mathbf{x})\sim
-\mathcal{GP}\left(m(\mathbf{x}),k(\mathbf{x},\mathbf{x}')\right),
-\]
+$f(\mathbf{x})\sim \mathcal{GP}\left(m(\mathbf{x}),k(\mathbf{x},\mathbf{x}')\right) $
 
-where \(m(\mathbf{x})\) is the mean function and \(k(\mathbf{x},\mathbf{x}')\) is the covariance kernel.
+where $m(\mathbf{x})$ is the mean function and $k(\mathbf{x},\mathbf{x}')$ is the covariance kernel.
 
-Given observations \(\mathcal{D}\), the GP provides a posterior distribution at unobserved locations:
+Given observations $\mathcal{D}$, the GP provides a posterior distribution at unobserved locations:
 
-\[
-f_*|\mathcal{D}
-\sim
-\mathcal{N}(\mu_*,K_*).
-\]
+$f_*|\mathcal{D} \sim \mathcal{N}(\mu_*,K_*) $
 
 The posterior mean provides the reconstructed temperature field, while the posterior covariance quantifies the associated uncertainty.
 
@@ -148,27 +125,15 @@ In addition to reconstructing the temperature field, the project aims to estimat
 
 The quantity of interest is:
 
-\[
-\bar{T}=
-\frac{1}{A_\Omega}
-\int_\Omega T(\mathbf{x})\,d\mathbf{x},
-\]
+$ \bar{T}= \frac{1}{A_\Omega} \int_\Omega T(\mathbf{x})\,d\mathbf{x} $
 
-where \(A_\Omega\) is the area of the mirror domain.
+where $A_\Omega$ is the area of the mirror domain.
 
 Since the temperature field is modelled as a Gaussian process, its integral is also a Gaussian random variable. Bayesian quadrature uses the GP posterior to estimate the integral and quantify its uncertainty.
 
 The posterior estimate of the domain-averaged temperature is:
 
-\[
-\bar T|\mathcal D
-\sim
-\mathcal{N}
-\left(
-\mu_{\bar T},
-\sigma_{\bar T}^2
-\right).
-\]
+$ \bar T|\mathcal D \sim \mathcal{N} \left( \mu_{\bar T} \sigma_{\bar T}^2 \right) $
 
 The FEM mesh is used to numerically evaluate the integration weights, allowing the GP posterior to be integrated over the computational domain.
 
@@ -184,27 +149,18 @@ Instead of selecting observation locations randomly, the model evaluates an acqu
 
 The acquisition strategy is designed to reduce uncertainty in the spatially averaged temperature, rather than solely reducing uncertainty in the pointwise temperature field.
 
-For a candidate observation at node \(j\), the uncertainty-reduction acquisition function is:
+For a candidate observation at node $j$, the uncertainty-reduction acquisition function is:
 
-\[
-\alpha(j)=
-\frac{
-\operatorname{Cov}(\bar T,T_j|\mathcal D)^2
-}{
-\operatorname{Var}(T_j|\mathcal D)
-},
-\]
+$\alpha(j)= \frac{\operatorname{Cov}(\bar T,T_j|\mathcal D)^2}{
+                 \operatorname{Var}(T_j|\mathcal D)}$
 
 for noiseless observations and fixed GP hyperparameters.
 
 The next observation is selected as:
 
-\[
-j_{\mathrm{next}}=
-\arg\max_{j\notin\mathcal{O}}\alpha(j),
-\]
+$ j_{\mathrm{next}}= \arg\max_{j\notin\mathcal{O}}\alpha(j) $
 
-where \(\mathcal{O}\) is the set of nodes already observed.
+where $\mathcal{O}$ is the set of nodes already observed.
 
 The corresponding FEM temperature is then added to the dataset, the GP posterior is updated, and Bayesian quadrature is recomputed.
 
@@ -316,18 +272,13 @@ The generated VTK files can be loaded to visualise:
 - The observation locations.
 - The evolution of the observation locations during the active-learning process.
 
-The observation markers can be displayed over the temperature field to visualise how the acquisition function progressively selects new measurement locations. Afterloading the *vtk files, use the follwing filetrs in Paraview:
-
-- **Threshold:** To visualize the new observations at each iteration.
-- **Transfrom:** To place the threshold layer on top of the temperature field and visualize the new observations as Gaussian Points.
+The observation markers can be displayed over the temperature field to visualise how the acquisition function progressively selects new measurement locations. 
 
 ---
 
 ## Visualisation
 
-ParaView is used to inspect the generated VTK datasets.
-
-Typical visualisation steps include:
+ParaView is used to inspect the generated VTK datasets. Visualisation steps include:
 
 1. Load the generated `.vtk` files.
 2. Apply the temperature field as the colouring variable.
