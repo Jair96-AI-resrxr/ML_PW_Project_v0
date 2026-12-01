@@ -1,28 +1,24 @@
 import numpy as np
 import random
+from Parameters import p_input
+from LoadData import nodes
 
-def InitialData(n):
+def InitialData():
     # n is the number of initial observations
     # x --> Input poitns
     # xs --> Space of search
     # ys --> Outputs of the whole space
     # obs --> indices of initial observations
 
-    # Read the number of nodes
-    with open("../FEM/output_mesh/num_nodes.dat", "r") as f:
-        nodes = int(f.readline().strip())
-
+    n = p_input
     random_vals = np.zeros(n)
     x = []
     y = []
     xs = []
     ys = []
-
-    random_vals = random_vals.astype(int)
-
-    # Choose n random inputs
-    for i in range(n):
-        random_vals[i] = random.randint(0,nodes)
+   
+    # Choose n random and different inputs
+    random_vals = random.sample(range(nodes),n)
 
     # Sort the random integers
     random_vals.sort()
@@ -42,4 +38,3 @@ def InitialData(n):
                     x.append([coord_x,coord_y])
                     j += 1
     return xs,ys,x,y,random_vals
-

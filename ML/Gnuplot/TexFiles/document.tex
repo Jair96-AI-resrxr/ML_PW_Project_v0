@@ -1,0 +1,57 @@
+% arara: pdflatex
+% arara: nomencl
+% arara: pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{cite}
+%\pagestyle{fancy}
+\usepackage{multirow, array}
+\usepackage[english]{nomencl}%En inglés
+\usepackage{nomencl}
+\usepackage{float}
+\usepackage{url}
+\usepackage{lipsum}
+\fancyhf{}
+\cfoot{\thepage}
+%\renewcommand{\headrulewidth}{2pt}
+%\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\figurename}{Fig}
+\renewcommand{\tablename}{Table}
+%\renewcommand{\contentsname}{Tabla de contenido}
+%\renewcommand{\listfigurename}{Lista de figuras}
+%\renewcommand{\listtablename}{Lista de tablas}
+%\renewcommand\refname{References}
+\makenomenclature
+\date{}
+
+%gnuplot-latex
+\usepackage{gnuplottex}
+\usepackage{gnuplot-lua-tikz}
+
+\begin{document}
+
+\begin{figure}[h!]
+  \centering
+    \input{error.tex}
+  \caption{Absolute error of the mean temperature from the GP with respect to FEM.}
+  \label{error}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+    \input{rmse.tex}
+  \caption{RMSE of the nodal temperature from the GP with respect to FEM.}
+  \label{rmse}
+\end{figure}
+
+\end{document}

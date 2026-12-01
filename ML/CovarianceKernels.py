@@ -1,8 +1,7 @@
 import numpy as np
 from scipy.spatial.distance import cdist
-from Parameters import theta
 
-def Kernel(k_type,x1,x2):
+def Kernel(k_type,x1,x2,theta):
     # k_type: "rbf", "linear", "white", "periodic"
     # theta --> [var,l,noise_std]
     match k_type:

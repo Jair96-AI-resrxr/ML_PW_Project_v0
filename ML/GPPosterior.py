@@ -1,8 +1,7 @@
 import numpy as np
-from Parameters import theta
 from CovarianceKernels import Kernel
 
-def MyGP_pos(k_type,x,y,x_star):
+def MyGP_pos(k_type,x,y,x_star,theta):
     # x --> training inputs
     # y --> training outputs
     # x_star --> test inputs
@@ -10,10 +9,10 @@ def MyGP_pos(k_type,x,y,x_star):
     # k_type: "rbf", "linear", "white", "periodic"
 
     # Covariance matrices
-    k_xx = Kernel(k_type,x,x)
-    k_star_x = Kernel(k_type,x_star,x)
-    k_x_star = Kernel(k_type,x,x_star)
-    k_star_star = Kernel(k_type,x_star,x_star)
+    k_xx = Kernel(k_type,x,x,theta)
+    k_star_x = Kernel(k_type,x_star,x,theta)
+    k_x_star = Kernel(k_type,x,x_star,theta)
+    k_star_star = Kernel(k_type,x_star,x_star,theta)
 
     # Include observation noise in the training covariance
     k_mod = k_xx + theta[2]**2 * np.eye(len(x))
