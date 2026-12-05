@@ -380,7 +380,9 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 </p>
 
 <p align="center">
-  <img src="Images/gp11.png" width="40%">
+  <img src="Images/gp11.png" width="30%">
+  <img src="Images/gp12.png" width="30%">
+  <img src="Images/gp40.png" width="30%">
 </p>
 
 #### Absolute error of the mean temperature from the GP with respect to FEM for several lenght-scales
