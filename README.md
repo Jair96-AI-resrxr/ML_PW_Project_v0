@@ -49,19 +49,19 @@ The model includes the following boundary conditions:
 
 - **Radiative heat exchange (Robin condition):**
   $$
-  -k\nabla T\cdot\mathbf n=h_{\mathrm{rad}}(T-T_\infty)
+  -k\nabla T\cdot\mathbf{n}=h_{\mathrm{rad}}(T-T_\infty)
   $$
   Represents the exchange of thermal energy between the mirror and its cold radiative environment. The effective environmental temperature is set to $T_\infty=36\ \mathrm K$.
 
 - **Conductive heat transfer through supports (Robin condition):**
   $$
-  -k\nabla T\cdot\mathbf n=h_c(T-T_s)
+  -k\nabla T\cdot\mathbf {n}=h_c(T-T_s)
   $$
   Represents heat exchange between the mirror and its mechanical support structure. The support temperature is assumed to be $T_s=60\ \mathrm K$.
 
 - **Adiabatic boundary condition (Neumann condition):**
   $$
-  -k\nabla T\cdot\mathbf n=0
+  -k\nabla T\cdot\mathbf {n}=0
   $$
   Assumes no heat transfer across the corresponding boundary. This condition is applied to the central opening as a simplifying approximation.
 
@@ -103,16 +103,16 @@ Overall, this simplified thermal model provides a reference temperature field fo
 The model parameters were adjusted to replicate the temperature field over the mirror, as reported [here](https://scitechdaily.com/james-webb-space-telescope-is-chilling-out/?utm_source=chatgpt.com) by NASA on 9 February 2022:
 
 <p align="center">
-  <img src="Images/T.png" width="500">
+  <img src="Images/T.png" width="300">
 </p>
 
-### FEM reference solution
+### Mirror Geometry and FEM Reference Temperature Field
+The heat transfer model described above, subject to the boundary conditions and model parameters, is solved using the Finite Element Method (FEM) using a structured mesh composed of 6,912 first-order triangles, for a total of 3,600 nodes.
 
-The FEM solution is used as the reference temperature field.
-
-Rather than providing the entire field to the GP model, only the temperatures at selected mesh nodes are used as observations. This simulates the reconstruction of a physical field from a sparse sensor network.
-
-The complete FEM field remains available to evaluate reconstruction accuracy and integration error.
+<p align="center">
+  <img src="Images/geometry.jpeg" width="45%">
+  <img src="Images/fem.png" width="40%">
+</p>
 
 ---
 
@@ -355,35 +355,28 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 
 ## Preliminary Results and Visualisation
 
-### Mirror Geometry and FEM Reference Temperature Field
-
-<p align="center">
-  <img src="Images/geometry.jpeg" width="45%">
-  <img src="Images/fem.jpeg" width="40%">
-</p>
-
 ### Gaussian Process Reconstruction and Active Learning
 
 <p align="center">
-  <img src="Images/gp2.jpeg" width="30%">
-  <img src="Images/gp3.jpeg" width="30%">
-  <img src="Images/gp4.jpeg" width="30%">
+  <img src="Images/gp2.png" width="30%">
+  <img src="Images/gp3.png" width="30%">
+  <img src="Images/gp4.png" width="30%">
 </p>
 
 <p align="center">
-  <img src="Images/gp5.jpeg" width="30%">
-  <img src="Images/gp6.jpeg" width="30%">
-  <img src="Images/gp7.jpeg" width="30%">
+  <img src="Images/gp5.png" width="30%">
+  <img src="Images/gp6.png" width="30%">
+  <img src="Images/gp7.png" width="30%">
 </p>
 
 <p align="center">
-  <img src="Images/gp8.jpeg" width="30%">
-  <img src="Images/gp9.jpeg" width="30%">
-  <img src="Images/gp10.jpeg" width="30%">
+  <img src="Images/gp8.png" width="30%">
+  <img src="Images/gp9.png" width="30%">
+  <img src="Images/gp10.png" width="30%">
 </p>
 
 <p align="center">
-  <img src="Images/gp11.jpeg" width="40%">
+  <img src="Images/gp11.png" width="40%">
 </p>
 
 #### Absolute error of the mean temperature from the GP with respect to FEM for several lenght-scales
