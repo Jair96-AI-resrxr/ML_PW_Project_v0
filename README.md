@@ -35,41 +35,76 @@ The geometry consists of 18 hexagonal mirror segments arranged in a honeycomb co
 
 The geometry and mesh are generated using Gmsh.
 
-### Steady-state heat equation
+### Mathematical Model
 
-The temperature distribution is modelled by the steady-state heat equation:
-
-$$
--\nabla\cdot(k\nabla T)=q
-$$
-
-where:
-
-- $T$ is the temperature field.
-- $k$ is the thermal conductivity.
-- $q$ represents the heat source.
-
-Boundary conditions are applied to represent simplified thermal constraints on the mirror.
-
-The FEM solver discretises the domain and solves the resulting linear system to obtain the nodal temperature values.
-
-### Heat sources
-
-Two spatially localised heat sources are introduced to generate a non-symmetric temperature field.
-
-The source distribution is modelled using Gaussian functions:
+The thermal behaviour of the telescope mirror is modelled using a two-dimensional, steady-state heat conduction equation over a simplified connected hexagonal mirror geometry:
 
 $$
-q(x,y)=\sum_{i=1}^{2} q_{0,i}\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma_i^2}\right)
+-\nabla\cdot(k\nabla T)=Q_{\mathrm{gen}}(x,y)
 $$
 
-where:
+where $T$ is the temperature field, $k$ is the effective thermal conductivity of beryllium, and $Q_{\mathrm{gen}}$ represents a spatially distributed thermal input.
 
-- $(x_i,y_i)$ is the centre of source $i$.
-- $q_{0,i}$ is its amplitude.
-- $\sigma_i$ controls its spatial spread.
+The model includes the following boundary conditions:
 
-The different source amplitudes produce an asymmetric temperature distribution, allowing the reconstruction method to be tested on a non-uniform field.
+- **Radiative heat exchange (Robin condition):**
+  $$
+  -k\nabla T\cdot\mathbf n=h_{\mathrm{rad}}(T-T_\infty)
+  $$
+  Represents the exchange of thermal energy between the mirror and its cold radiative environment. The effective environmental temperature is set to $T_\infty=36\ \mathrm K$.
+
+- **Conductive heat transfer through supports (Robin condition):**
+  $$
+  -k\nabla T\cdot\mathbf n=h_c(T-T_s)
+  $$
+  Represents heat exchange between the mirror and its mechanical support structure. The support temperature is assumed to be $T_s=60\ \mathrm K$.
+
+- **Adiabatic boundary condition (Neumann condition):**
+  $$
+  -k\nabla T\cdot\mathbf n=0
+  $$
+  Assumes no heat transfer across the corresponding boundary. This condition is applied to the central opening as a simplifying approximation.
+
+### Distributed Heat Source
+
+The thermal input is represented by a Gaussian spatial distribution:
+
+$$
+Q_{\mathrm{gen}}(x,y)=Q_0
+\exp\left[-\frac{(x-x_s)^2+(y-y_s)^2}{2\sigma^2}\right]
+$$
+
+where $Q_0=800\ \mathrm{W/m^2}$ controls the source magnitude, $(x_s,y_s)=(0,0)$ defines its centre, and $\sigma=2$ controls its spatial extent.
+
+The source represents an effective distributed thermal input, rather than a direct representation of incident solar radiation. It allows nonuniform heating to be introduced across the mirror geometry.
+
+### Model Parameters and Assumptions
+
+The principal parameters are:
+
+| Parameter | Value | Description |
+|---|---:|---|
+| $k$ | 100 W/(m·K) | Assumed effective thermal conductivity of cryogenic beryllium |
+| $t$ | 0.008 m | Effective thickness approximation |
+| $T_\infty$ | 36 K | Assumed effective radiative environment temperature |
+| $T_s$ | 60 K | Assumed support temperature |
+| $h_c$ | 70 W/(m²·K) | Effective support contact conductance |
+| $h_{\mathrm{rad}}$ | 45 W/(m²·K) | Effective radiative boundary coefficient |
+| $Q_0$ | 800 W/m² | Gaussian heat-source magnitude |
+| $\sigma$ | 2 | Gaussian spatial scale |
+
+The conductivity is an approximate value representative of cryogenic beryllium, rather than a measured property of the specific JWST mirror material at a particular temperature. The effective thickness is a modelling approximation, not the actual physical thickness of the lightweighted mirror segments.
+
+The radiation and support coefficients are effective modelling parameters selected to obtain a representative nonuniform temperature distribution. They should not be interpreted as independently measured flight parameters.
+
+Overall, this simplified thermal model provides a reference temperature field for investigating Gaussian Process reconstruction, Bayesian quadrature and active sensor placement.
+
+### Reported temperature in each hexagon of the mirror
+The model parameters were adjusted to replicate the temperature field over the mirror, as reported [here](https://scitechdaily.com/james-webb-space-telescope-is-chilling-out/?utm_source=chatgpt.com) by NASA on 9 February 2022:
+
+<p align="center">
+  <img src="Images/T.png" width="500">
+</p>
 
 ### FEM reference solution
 
@@ -348,14 +383,19 @@ The project focuses on the efficiency and accuracy of sparse field reconstructio
 </p>
 
 <p align="center">
-  <img src="Images/gp11.jpeg" width="30%">
-  <img src="Images/gp12.jpeg" width="30%">
+  <img src="Images/gp11.jpeg" width="40%">
 </p>
 
-### Convergence
+#### Absolute error of the mean temperature from the GP with respect to FEM for several lenght-scales
 
 <p align="center">
   <img src="Images/error.png" width="500">
+</p>
+
+#### RMSE of the nodal temperature from the GP with respect to FEM for several lenght-scales
+
+<p align="center">
+  <img src="Images/rmse.png" width="500">
 </p>
 
 ---
