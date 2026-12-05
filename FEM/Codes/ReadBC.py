@@ -9,10 +9,22 @@ def BoundaryConditions():
     with open('../output_mesh/num_newmann.dat', 'r') as file:
         BC_Newmann = int(file.readline().strip())
 
+    with open('../output_mesh/num_radiation.dat', 'r') as file:
+        BC_rad = int(file.readline().strip())
+
+    with open('../output_mesh/num_support.dat', 'r') as file:
+        BC_sup = int(file.readline().strip())
+
     with open('../output_mesh/bordes.dat', 'r') as file:
         bordes = int(file.readline().strip())
 
-    f = np.empty((BC_Newmann, dof_node))
+    piv1 = BC_Dirichlet
+    piv2 = BC_Dirichlet + BC_Newmann
+    piv3 = BC_Dirichlet + BC_Newmann + BC_rad
+
+    fN = np.empty((BC_Newmann, dof_node))
+    fR = np.empty((BC_rad, dof_node))
+    fS = np.empty((BC_sup, dof_node))
     U = np.empty((BC_Dirichlet, dof_node))
     BC_val = np.empty(dof_node)
 
@@ -30,11 +42,19 @@ def BoundaryConditions():
                 for value in values[2:2 + dof_node]
             ])
 
-            if condition > BC_Dirichlet:
+            print("Surface: ", surface, " Condition: ", condition, " BC_val: ", BC_val)
+
+            if condition > piv1 and condition <= piv2:
                 for j in range(dof_node):
-                    f[condition - BC_Dirichlet - 1, j] = BC_val[j]
+                    fN[condition - piv1 - 1, j] = BC_val[j]
+            elif condition > piv2 and condition <= piv3:
+                for j in range(dof_node):
+                    fR[condition - piv2 - 1, j] = BC_val[j]
+            elif condition > piv3:
+                for j in range(dof_node):
+                    fS[condition - piv3 - 1, j] = BC_val[j]
             else:
                 for j in range(dof_node):
                     U[condition - 1, j] = BC_val[j]
 
-    return BC_Dirichlet, BC_Newmann, U, f
+    return BC_Dirichlet, BC_Newmann, BC_rad, BC_sup, U, fN, fR, fS

@@ -2,33 +2,36 @@ import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 
 from Parameters import dof_node, order, e_type, kappa, th, NodesPerElement
+from Parameters import hrad, hc, Ts, Tinf, sigma
 from ReadMeshElements import InfoMesh
 from ReadBC import BoundaryConditions
 from GaussIntegrationF import CuadratureGaussF
 from GaussIntegrationK import CuadratureGaussK
 from MeanPhi import Average
 from ElementArea import Area
-
+from HeatSource import HeatSource
 
 print("=========================================================================")
 print(" This program solves the poisson equation in 2D steady-state")
-print(" Applies crank-Nicolson to integrate the time")
 print(" ")
 print(" K is the stiffness matrix (Diffusive)")
 print(" ")
 print(" Differential equation: -∇.(k∇Φ) = Q_gen")
 print(" ")
 print(" Newmann BC: dΦ/dn = q_flux")
+print(" Robin BC: -kdΦ/dn = h(T-Tref)")
 print("=========================================================================")
 
 typeE_Paraview, nodes, nfaces, nelements = InfoMesh()
-BC_Dirichlet, BC_Newmann, fixedCondition, externalForce = BoundaryConditions()
+BC_Dirichlet, BC_Newmann, BC_rad, BC_sup, fixedCondition, FN, FR, FS = BoundaryConditions()
 nod_e, nod_f, e_name = NodesPerElement(order, e_type)
 
 print("")
 print("")
 print(" Dirichlet conditions: ", BC_Dirichlet)
 print(" Newmann conditions d(phi)/dn>0: ", BC_Newmann)
+print(" Radiation conditions -kGrad phi = hrad(T-Tinf): ", BC_rad)
+print(" Conductive conditions -kGrad phi = hc(T-Ts): ", BC_sup)
 print(" Number of faces in the boundaries: ", nfaces)
 print(" Type of elements: ", e_name)
 print(" Number of elements: ", nelements)
@@ -119,47 +122,78 @@ for i in range(dof):
     for j in range(i + 1, dof):
         mat_K[j, i] = mat_K[i, j]
 
+# Taking into account the thickness
+mat_K *= th
+vec_force *= th
+
 print("")
-print("Penalizing the accumulative matrix and the force vector")
+print("Writing adiabatic, convective, and conductive boundary conditions")
 
 #Coords of the vertices of the surfaces in the boundaries
-x = np.zeros(2)
-y = np.zeros(2)
+x = np.zeros(nod_f)
+y = np.zeros(nod_f)
+mat_robin = np.array([[1.0/3.0, 1.0/6.0], [1.0/6.0, 1.0/3.0]])
+
+
+vec_rad = np.zeros(dof)
+mat_rad = np.zeros((dof, dof))
 
 for i in range(nfaces):
     print(f"\r Face {i + 1}/{nfaces}", end="", flush=True)
+    #Penalization of Dirichlet conditions
+    if faces[i, 0] > BC_Dirichlet:
+        for j in range(2):
+            x[j] = coords[faces[i,j+1],0]
+            y[j] = coords[faces[i,j+1],1]
+            tam = np.sqrt((x[0] - x[1])**2.0 + (y[0] - y[1])**2.0)
+        
+        #Newmann dphi/dn = q_flux
+        if(faces[i, 0] <= (BC_Dirichlet + BC_Newmann)):
+            for j in range(nod_f):
+                piv1 = faces[i,j+1] * dof_node
+                for ii in range(dof_node):
+                    piv2 = piv1 + ii
+                    vec_force[piv2] += FN[faces[i,0] - BC_Dirichlet - 1,ii] * tam * th / nod_f
+                
+        # Robin Condition for radiation and conductive heat through supports
+        if faces[i, 0] <= (BC_Dirichlet + BC_Newmann + BC_rad):
+            h = hrad
+            Tref = Tinf
+        else:
+            h = hc
+            Tref = Ts
 
+        # Robin mass matrix contribution
+        for j in range(nod_f):
+            piv1 = faces[i, j+1] * dof_node
+
+            for k in range(nod_f):
+                piv2 = faces[i, k+1] * dof_node
+
+                mat_rad[piv1, piv2] += mat_robin[j, k] * tam * th * h
+
+        # Robin force vector contribution
+        for j in range(nod_f):
+            piv = faces[i, j+1] * dof_node
+            vec_rad[piv] += h * Tref * tam * th / 2
+
+
+print("")
+
+mat_K += mat_rad
+vec_force += vec_rad
+
+print("Penalizing the Dirichlet conditions")
+for i in range(nfaces):
+    print(f"\r Face {i + 1}/{nfaces}", end="", flush=True)
     #Penalization of Dirichlet conditions
     if faces[i, 0] <= BC_Dirichlet:
         for j in range(nod_f):
-            piv1 = faces[i, j + 1] * dof_node
-
+            piv1 = faces[i,j+1] * dof_node
             for ii in range(dof_node):
                 piv2 = piv1 + ii
-                mat_K[piv2, piv2] = mat_K[piv2, piv2] + kappa
-                vec_force[piv2] = (
-                    vec_force[piv2]
-                    + kappa * fixedCondition[faces[i, 0] - 1, ii]
-                )
-
-    #Newmann dphi/dn
-    elif faces[i, 0] <= (BC_Dirichlet + BC_Newmann):
-        for j in range(2):
-            x[j] = coords[faces[i, j + 1], 0]
-            y[j] = coords[faces[i, j + 1], 1]
-
-        tam = np.sqrt((x[0] - x[1])**2.0 + (y[0] - y[1])**2.0)
-
-        for j in range(nod_f):
-            piv1 = faces[i, j + 1] * dof_node
-
-            for ii in range(dof_node):
-                piv2 = piv1 + ii
-                vec_force[piv2] = (
-                    vec_force[piv2]
-                    + externalForce[faces[i, 0] - BC_Dirichlet - 1, ii]
-                    * tam * th / nod_f
-                )
+                mat_K[piv2, piv2] += kappa
+                vec_force[piv2] += kappa*fixedCondition[faces[i, 0] - 1, ii]
 
 print("")
 print("")
@@ -203,6 +237,10 @@ vec_b = vec_force.copy()
 
 vec_b = cho_solve((mat_K, False), vec_b)
 vec_fi = vec_b.copy()
+
+print("Temperature min:", np.min(vec_fi))
+print("Temperature max:", np.max(vec_fi))
+print("Temperature average:", np.mean(vec_fi))
 
 # Calculate the mean fi
 fi_avg = 0.0

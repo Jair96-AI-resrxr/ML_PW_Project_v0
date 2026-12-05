@@ -8,12 +8,20 @@ k_diffusive = 100.0  #......................... Conductivity
 th = 0.008  #......................... Thickness
 kappa = 1.0e+12  #.........................kappa (penalization)
 
+# Parameters for the radiation and effective conduction
+epsilon = 0.02  #......................... Effective surface emissivity
+sigma_SB = 5.67e-8  #......................... Stefan-Boltzmann constant (W/m^2K^4)
+T0 = 40.0  #......................... Reference temperature (K)
+Tinf = 36.0  #......................... Effective radiative temperature (K)
+Ts = 60.0  #.........................  Temperature of the supports (K)
+hc = 70.0  #......................... Effective contact conductance (W/m^2K) 
+hrad = 45.0 #...... Effective convective radiation (W/m^2K)
+
 #Parameters for the heat source
-Q_gen = np.array([1000.0,500.0]) #......................... Heat generation
-xs = np.array([-1.5,1.5]) #......................... x-coord of source
-ys = np.array([1.5,-1.5]) #......................... y-coord of source
-sigma = 0.45 #......................... variance of the source
-#decrease sigma to decrease source
+Q_gen = 800.0 #......................... Heat generation (W/m^2)
+xs = 0.0 #......................... x-coord of source
+ys = 0.0 #......................... y-coord of source
+sigma = 2.0 #......................... variance of the source
 
 #Parameters for the elements
 dof_node = 1  #..............................DoF per node

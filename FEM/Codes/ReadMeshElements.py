@@ -27,6 +27,8 @@ def InfoMesh():
 
         BC_Dirichlet = 0
         BC_Newmann = 0
+        BC_rad = 0
+        BC_sup = 0
 
         for i in range(nBC):
             values = file.readline().split()
@@ -36,6 +38,10 @@ def InfoMesh():
                 BC_Dirichlet += 1
             elif BC[0] == "N":
                 BC_Newmann += 1
+            elif BC[0] == "R":
+                BC_rad += 1
+            elif BC[0] == "S":
+                BC_sup += 1
 
         file.readline()
         file.readline()
@@ -153,6 +159,12 @@ def InfoMesh():
 
     with open('../output_mesh/num_newmann.dat', 'w') as file:
         file.write(f"{BC_Newmann:6d}\n")
+
+    with open('../output_mesh/num_radiation.dat', 'w') as file:
+        file.write(f"{BC_rad:6d}\n")
+
+    with open('../output_mesh/num_support.dat', 'w') as file:
+        file.write(f"{BC_sup:6d}\n")
 
     with open('../output_mesh/bordes.dat', 'w') as file:
         file.write(f"{bordes:6d}\n")
