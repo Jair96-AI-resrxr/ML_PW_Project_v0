@@ -338,12 +338,12 @@ The project evaluates the performance of GP reconstruction and active learning t
 
 - Reconstruction accuracy relative to the FEM reference solution.
 - Estimation accuracy of the spatially averaged temperature.
+- Estimation accuracy of the temperature field over the mirror.
 - Posterior uncertainty associated with Bayesian quadrature.
 - Number of observations required to reach convergence.
 - Spatial distribution of the selected observations.
-- Comparison between active learning and alternative sampling strategies, such as random sampling.
 
-The main objective is to determine whether a Bayesian active-learning strategy can estimate the spatially averaged temperature accurately while reducing the number of measurements required.
+The main objective is to determine whether a Bayesian active-learning strategy can estimate the spatially averaged temperature and the domain temperature accurately while reducing the number of measurements required.
 
 ---
 
