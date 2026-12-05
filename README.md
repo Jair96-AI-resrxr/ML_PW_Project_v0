@@ -115,7 +115,7 @@ The heat transfer model described above, subject to the boundary conditions and 
 
 <p align="center">
   <img src="Images/geometry.jpeg" width="45%">
-  <img src="Images/fem.png" width="50%">
+  <img src="Images/fem.png" width="45%">
 </p>
 
 ---
