@@ -114,8 +114,8 @@ The model parameters were adjusted to replicate the temperature field over the m
 The heat transfer model described above, subject to the boundary conditions and model parameters, is solved using the Finite Element Method (FEM) using a structured mesh composed of 6,912 first-order triangles, for a total of 3,600 nodes.
 
 <p align="center">
-  <img src="Images/geometry.jpeg" width="45%">
-  <img src="Images/fem.png" width="45%">
+  <img src="Images/geometry.jpeg" width="44%">
+  <img src="Images/fem.png" width="46%">
 </p>
 
 ---
