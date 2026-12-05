@@ -48,16 +48,22 @@ where $T$ is the temperature field, $k$ is the effective thermal conductivity of
 The model includes the following boundary conditions:
 
 - **Radiative heat exchange (Robin condition):**
-$`-k\nabla T\cdot\mathbf{n}=h_{\mathrm{rad}}(T-T_\infty)`$
+
   Represents the exchange of thermal energy between the mirror and its cold radiative environment. The effective environmental temperature is set to $T_\infty=36\ \mathrm K$.
 
+$`-k\nabla T\cdot\mathbf{n}=h_{\mathrm{rad}}(T-T_\infty)`$
+
 - **Conductive heat transfer through supports (Robin condition):**
-$`-k\nabla T\cdot\mathbf {n}=h_c(T-T_s)`$
   Represents heat exchange between the mirror and its mechanical support structure. The support temperature is assumed to be $T_s=60\ \mathrm K$.
 
+$`-k\nabla T\cdot\mathbf {n}=h_c(T-T_s)`$
+
 - **Adiabatic boundary condition (Neumann condition):**
-$`-k\nabla T\cdot\mathbf {n}=0`$
   Assumes no heat transfer across the corresponding boundary. This condition is applied to the central opening as a simplifying approximation.
+
+$$
+-k\nabla T\cdot\mathbf {n}=0
+$$
 
 ### Distributed Heat Source
 
