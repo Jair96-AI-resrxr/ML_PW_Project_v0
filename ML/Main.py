@@ -38,9 +38,6 @@ for j in range(n_exp):
     print("Initial set of inputs")
     print(x)
 
-    print("Indices of inicial values")
-    print(obs)
-
     error_yref = []
     rmse_nodal = []
 

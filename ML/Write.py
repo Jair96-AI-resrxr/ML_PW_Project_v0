@@ -15,7 +15,7 @@ def WriteData(x,obs,error,rmse,i_exp):
             file.write(f"{x[obs[i]][1]:15.8f}\n")
 
     # Write the absolute error of the temperature mean and the RMSE of nodal temperature  
-    with open("Results/error{}.dat".format(i_exp), 'w') as file:
+    with open("Results/error{}.dat".format(i_exp+1), 'w') as file:
         for i in range(it):
             file.write(f"{p_input+i:15.8f}")
             file.write(f"{ error[i]:15.8f}")

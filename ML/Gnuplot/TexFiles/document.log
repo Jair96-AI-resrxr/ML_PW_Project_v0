@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  1 DEC 2026 20:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  5 DEC 2026 01:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -425,9 +425,9 @@ Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
 ))
 \verbatim@out=\write4
-runsystem(touch w18-test-20261211214.tex)...disabled (restricted).
+runsystem(touch w18-test-202612586.tex)...disabled (restricted).
 
-runsystem(rm -f w18-test-20261211214.tex)...disabled (restricted).
+runsystem(rm -f w18-test-202612586.tex)...disabled (restricted).
 
 runsystem(rm -f "document.gnuploterrors")...disabled (restricted).
 
@@ -875,26 +875,22 @@ enddocument/afterlastpage (AED): lastpage setting LastPage.
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 19228 strings out of 467525
- 386369 string characters out of 5418982
- 1051780 words of memory out of 5000000
- 47756 multiletter control sequences out of 15000+600000
+ 19223 strings out of 467525
+ 386173 string characters out of 5418982
+ 1029287 words of memory out of 5000000
+ 47751 multiletter control sequences out of 15000+600000
  633014 words of font info for 61 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 110i,8n,118p,390b,805s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 110i,8n,118p,390b,809s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><
 /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></u
 sr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/
 local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/loc
 al/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on document.pdf (1 page, 86983 bytes).
+Output written on document.pdf (1 page, 83112 bytes).
 PDF statistics:
  41 PDF objects out of 1000 (max. 8388607)
  25 compressed objects within 1 object stream

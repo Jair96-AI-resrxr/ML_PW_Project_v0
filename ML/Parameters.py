@@ -50,5 +50,5 @@ KernelName = "matern32"
 # Convergence criteria
 # The loop in Main is going to stop when std_yref (see Main) reaches this value
 # std_yref: standard deviation of the reference output (mean temperature)
-tolerance = 0.008 #0.003
+tolerance = 0.02 #0.003
 
