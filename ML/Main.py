@@ -1,16 +1,10 @@
 """
-To RUN this code you can type the following on the ML folder location:
-
-rm -r Results/GPpos*
-
-python Main.py
-
-paraview
+See the file run.sh to run this code
 """
 import numpy as np
 import random
 from Parameters import theta_experiments,KernelName,tolerance,SEED
-from LoadData import nodes,coords,yrefFEM
+from LoadData import nodes,yrefFEM
 from InitialObservations import InitialData
 from GPPosterior import MyGP_pos
 from VTKFile import WriteVTK
@@ -19,6 +13,9 @@ from AcquisitionFunction import Acquisition
 from Write import WriteData
 
 n_exp = len(theta_experiments) # Number of experiments
+with open("Gnuplot/theta.dat", 'w') as file:
+    file.write('%d' % n_exp)
+    file.write("\n")
 
 for j in range(n_exp):
     print(" ")
@@ -56,8 +53,9 @@ for j in range(n_exp):
         WriteVTK(x_star,mu,VTKfilename,obs)
 
         # Compute the RMSE
+        rmse = 0.0
         for k in range(nodes):
-            rmse = (mu[k]-y_star[k])**2
+            rmse += (mu[k]-y_star[k])**2
         rmse = np.sqrt(rmse/nodes)
         rmse_nodal.append(rmse)
 
@@ -84,8 +82,8 @@ for j in range(n_exp):
         #print(f"Average temperature: {mu_yref:.4f}")
         #print(f"95% credible interval: [{lower:.4f}, {upper:.4f}]")
 
-        # Compute the absolute error of the reference output
+        # Compute the absolute error of the reference output (Simple Regret)
         error_yref.append(abs(mu_yref - yrefFEM))
 
     # Export some reulsts in data files
-    WriteData(x_star,obs,error_yref,rmse_nodal,j)
+    WriteData(theta,error_yref,rmse_nodal,j)

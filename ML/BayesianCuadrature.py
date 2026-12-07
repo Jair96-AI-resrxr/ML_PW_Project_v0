@@ -1,7 +1,6 @@
 import numpy as np
 from Parameters import nod_e,shi,eta,w,area
 from LoadData import nodes,nelements,elements,coords
-from NShiEta import Nfunc
 from DetJacobian import detJ
 
 def PosteriorAvg(y_pos,var_pos):
