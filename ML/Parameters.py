@@ -30,7 +30,8 @@ p_input = 1 # Number of random points in the domain
 
 # These are the hyperparameters for several experiments
 
-theta_experiments = np.array([[1.0,5.0,5e-3],
+theta_experiments = np.array([[1.0,1.0,5e-3],
+                              [1.0,5.0,5e-3],
                              [1.0,10.0,5e-3],
                              [1.0,20.0,5e-3],
                              [1.0,40.0,5e-3]])
@@ -42,7 +43,7 @@ theta_experiments = np.array([[1.0,5.0,5e-3],
          # periodic
          # matern32
          # matern52
-KernelName = "rbf"
+KernelName = "matern52"
 
 # Convergence criteria
 # The loop in Main is going to stop when std_yref (see Main) reaches this value
