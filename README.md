@@ -247,6 +247,9 @@ It is required if you intend to modify the geometry or regenerate the mesh. If t
 
 It is not required for the numerical computations themselves, but it is recommended for visualising and analysing the results.
 
+### Gnuplot
+[Gnuplot](http://www.gnuplot.info) is used to generate high-quality graphs as a command-line tool that exports the results in LaTeX format, so that the graphs can be incorporated into a PDF report.
+
 ---
 
 ## Running the project
@@ -295,7 +298,8 @@ cd ML
 source /path/to/your/venv/bin/activate
 
 # Remove previous GP results
-rm -f Results/GPpos*
+rm -r Results/Experiment*
+rm -r Results/error*
 
 # Run the machine learning workflow
 python Main.py
@@ -315,6 +319,18 @@ The generated VTK files can be loaded to visualise:
 - The evolution of the observation locations during the active-learning process.
 
 The observation markers can be displayed over the temperature field to visualise how the acquisition function progressively selects new measurement locations. 
+
+This code also plots the simple regret of the mean temperature and the RMSE of the nodal temperature for several experiments changing the length-scale hyperparameter in the Parameters.py file. To plot this results in terminal go to the Gnuplot folder and run the following commands: 
+
+```bash
+cd Gnuplot
+gnuplot error.plt
+gnuplot rmse.plt
+gnuplot err_rmse.plt
+cd TexFiles
+pdflatex document.tex
+open document.pdf
+```
 
 ---
 
