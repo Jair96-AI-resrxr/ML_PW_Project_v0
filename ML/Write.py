@@ -1,7 +1,8 @@
 from Parameters import p_input
-def WriteData(theta,error,rmse,i_exp):
+def WriteData(theta,error,rmse,std,i_exp):
     # theta: Hyperparameters of the experiment
     # error: Absolute error of the mean temperature in every iteration
+    # std: Posterior standard deviation of the mean temperature
     # i_exp: Index of the experiment
 
     it = len(error) # Number of iterations to convergence
@@ -18,5 +19,11 @@ def WriteData(theta,error,rmse,i_exp):
             file.write(f"{p_input+i:15.8f}")
             file.write(f"{ error[i]:15.8f}")
             file.write(f"{  rmse[i]:15.8f}\n")
+
+    # Write the std of the temperature mean   
+    with open("Results/std_m52{}.dat".format(i_exp+1), 'w') as file:
+        for i in range(it):
+            file.write(f"{p_input+i:15.8f}")
+            file.write(f"{  std[i]:15.8f}\n")
 
 

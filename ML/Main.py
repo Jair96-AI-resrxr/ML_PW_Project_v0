@@ -37,6 +37,7 @@ for j in range(n_exp):
 
     error_yref = []
     rmse_nodal = []
+    std_yref_all = []
 
     # Initialise the standard deviation of the reference output
     std_yref = 1.0
@@ -64,6 +65,7 @@ for j in range(n_exp):
 
         # Posterior Standard deviation of the integral of the output
         std_yref = np.sqrt(var_yref)
+        std_yref_all.append(std_yref)
 
         # Compute index with the largest expected reduction in the posterior var. of the reference output
         next_index = Acquisition(b,var,obs)
@@ -86,4 +88,4 @@ for j in range(n_exp):
         error_yref.append(abs(mu_yref - yrefFEM))
 
     # Export some reulsts in data files
-    WriteData(theta,error_yref,rmse_nodal,j)
+    WriteData(theta,error_yref,rmse_nodal,std_yref_all,j)
