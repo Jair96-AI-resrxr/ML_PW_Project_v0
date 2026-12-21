@@ -18,6 +18,7 @@ def WriteData(theta,error,rmse,std,i_exp):
         for i in range(it):
             file.write(f"{p_input+i:15.8f}")
             file.write(f"{ error[i]:15.8f}")
+            file.write(f"{   std[i]:15.8f}")
             file.write(f"{  rmse[i]:15.8f}\n")
 
     # Write the std of the temperature mean   

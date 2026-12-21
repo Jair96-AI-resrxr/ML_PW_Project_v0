@@ -29,12 +29,15 @@ set title 'Regret of $\overline {T}$'
 plot [:30][] for [i=1:n] folder.i.".dat" \
                         u 1:2 w lp lc rgb color[i] pt (shape[i]) \
                         t sprintf("$l_{%d}=%.1f$", i, vector[i])
-
+#,\
+#for [i=1:n] folder.i.".dat" \
+#u 1:($2-$3):($2+$3) w filledcu t''
+                    
 # Second plot
 set title 'RMSE'
 unset ylabel #no escribir titulo de eje
 set format y '' #no escribir numeros
 
 plot [:30][] for [i=1:n] folder.i.".dat" \
-                        u 1:3 w lp lc rgb color[i] pt (shape[i]) \
+                        u 1:4 w lp lc rgb color[i] pt (shape[i]) \
                         t sprintf("$l_{%d}=%.1f$", i, vector[i])

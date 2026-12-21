@@ -43,7 +43,7 @@ for j in range(n_exp):
     std_yref = 1.0
 
     i = 0
-    while(std_yref > tolerance):
+    while((std_yref > tolerance) and (len(obs)<=30)):
         i += 1        
         # Compute the posterior and the x-coord minima of each sample
         mu,var = MyGP_pos(KernelName,x,y,x_star,theta)
