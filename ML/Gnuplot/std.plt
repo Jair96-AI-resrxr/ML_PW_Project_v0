@@ -12,9 +12,9 @@ do for [i=1:n] {
     vector[i] = real(word(line,piv))
 }
 
-folder1 = "../Results/std"
-folder2 = "../Results/std_m32"
-folder3 = "../Results/std_m52"
+folder1 = "../Results/std_rbf"
+folder2 = "../Results/std_matern32"
+folder3 = "../Results/std_matern52"
 set terminal tikz size 14,7
 set output "TexFiles/std.tex"
 set grid
@@ -33,7 +33,7 @@ set title 'Posterior $\sigma_{\overline {T}}$' font ",8"
 set ytics 0.1 font ",9"
 set xtics font ",9"
 plot [:30][:0.5] for [i=1:n] folder1.i.".dat" \
-                        u 1:2 w lp lc rgb color[i] pt (shape[i]) \
+                        u 1:3 w lp lc rgb color[i] pt (shape[i]) \
                         t sprintf("$l_{%d}=%.1f$", i, vector[i])
 
 # Second plot
@@ -41,7 +41,7 @@ unset ylabel #no escribir titulo de eje
 set format y '' #no escribir numeros
 
 plot [:30][:0.5] for [i=1:n] folder2.i.".dat" \
-                        u 1:2 w lp lc rgb color[i] pt (shape[i]) \
+                        u 1:3 w lp lc rgb color[i] pt (shape[i]) \
                         t sprintf("$l_{%d}=%.1f$", i, vector[i])
 
 
@@ -50,6 +50,6 @@ unset ylabel #no escribir titulo de eje
 set format y '' #no escribir numeros
 
 plot [:30][:0.5] for [i=1:n] folder3.i.".dat" \
-                        u 1:2 w lp lc rgb color[i] pt (shape[i]) \
+                        u 1:3 w lp lc rgb color[i] pt (shape[i]) \
                         t sprintf("$l_{%d}=%.1f$", i, vector[i])
 

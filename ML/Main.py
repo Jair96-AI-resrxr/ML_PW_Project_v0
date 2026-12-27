@@ -11,6 +11,7 @@ from VTKFile import WriteVTK
 from BayesianCuadrature import PosteriorAvg
 from AcquisitionFunction import Acquisition
 from Write import WriteData
+from NodalError import LargestError
 
 n_exp = len(theta_experiments) # Number of experiments
 with open("Gnuplot/theta.dat", 'w') as file:
@@ -38,6 +39,9 @@ for j in range(n_exp):
     error_yref = []
     rmse_nodal = []
     std_yref_all = []
+    p_all = []
+    worstx_all = []
+    worsty_all = []
 
     # Initialise the standard deviation of the reference output
     std_yref = 1.0
@@ -52,6 +56,12 @@ for j in range(n_exp):
 
         # Write the posterior in a VTK file
         WriteVTK(x_star,mu,VTKfilename,obs)
+
+        # Calculate the best set of nodes and the worst one
+        p,worstx,worsty = LargestError(x_star,y_star,mu)
+        p_all.append(p) # Percentaje of best nodes from mu
+        worstx_all.append(worstx) # Location of the worst estimation from mu
+        worsty_all.append(worsty) # Value of the worst estimation from mu
 
         # Compute the RMSE
         rmse = 0.0
@@ -88,4 +98,4 @@ for j in range(n_exp):
         error_yref.append(abs(mu_yref - yrefFEM))
 
     # Export some reulsts in data files
-    WriteData(theta,error_yref,rmse_nodal,std_yref_all,j)
+    WriteData(theta,error_yref,rmse_nodal,std_yref_all,p_all,worstx_all,worsty_all,j)
