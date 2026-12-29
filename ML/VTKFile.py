@@ -2,7 +2,7 @@ import numpy as np
 from Parameters import nod_e,typeE_Paraview
 from LoadData import nodes,nelements,elements
 
-def WriteVTK(x,fi,VTKfile,obs):
+def WriteVTK(x,fi_GP,fi_FEM,VTKfile,obs):
     # Write the VTK file
     # obs: Indices of observed data
 
@@ -84,16 +84,28 @@ def WriteVTK(x,fi,VTKfile,obs):
         file.write(f"POINT_DATA {total_points}\n")
 
         # Posterior temperature field
-        file.write("SCALARS T float 1\n")
+        file.write("SCALARS Temperature float 1\n")
         file.write("LOOKUP_TABLE default\n")
 
         # Temperatures on the original FEM nodes
         for i in range(nodes):
-            file.write(f"{fi[i]:20.10f}\n")
+            file.write(f"{fi_GP[i]:20.10f}\n")
 
-        # Temperatures at observation points
+        # Values at observation points
         for i in obs:
-            file.write(f"{fi[i]:20.10f}\n")
+            file.write(f"{fi_GP[i]:20.10f}\n")
+
+        # Error of the posterior temperature field
+        file.write("SCALARS Error float 1\n")
+        file.write("LOOKUP_TABLE default\n")
+
+        # Error on the original FEM nodes
+        for i in range(nodes):
+            file.write(f"{fi_GP[i]-fi_FEM[i]:20.10f}\n")
+
+        # Values at observation points
+        for i in obs:
+            file.write(f"{fi_GP[i]-fi_FEM[i]:20.10f}\n")
 
         # Observation flag:
         # 0 = original FEM nodes
@@ -106,16 +118,3 @@ def WriteVTK(x,fi,VTKfile,obs):
 
         for i in range(n_obs):
             file.write("1\n")
-
-        # Observation order:
-        # -1 = original FEM nodes
-        #  0, 1, 2, ... = observation sequence
-        #file.write("SCALARS ObservationOrder int 1\n")
-        #file.write("LOOKUP_TABLE default\n")
-
-        #for i in range(nodes):
-        #    file.write("-1\n")
-
-        #for i in range(n_obs):
-        #    file.write(f"{i}\n")
-

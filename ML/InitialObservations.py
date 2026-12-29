@@ -20,6 +20,16 @@ def InitialData():
     # Choose n random and different inputs
     random_vals = random.sample(range(nodes),n)
 
+    # 18 Sensors
+    #random_vals = np.array([3015,841,3020,877,3022,2961,
+    #                        2791,761,3113,3112,763,2790,
+    #                        2960,3021,861,3019,831,3014])
+
+    # 12 Sensors
+    #random_vals = np.array([841,877,3022,2961,
+    #                        2791,3113,3112,2790,
+    #                        2960,3021,861,831])
+
     # Sort the random integers
     random_vals.sort()
 

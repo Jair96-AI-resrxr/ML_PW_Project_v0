@@ -40,39 +40,60 @@
 
 \begin{document}
 
-\begin{figure}[h!]
+\begin{figure}[ht]
   \centering
-    \input{error.tex}
-  \caption{Absolute error of the mean temperature from the GP with respect to FEM.}
-  \label{error}
+    \input{err_rmse_rbf.tex}
+  \caption{Regret and RMSE of the nodal temperature from the GP with respect to FEM using RBF kernel.}
+  \label{err_rmse_rbf}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[ht]
   \centering
-    \input{rmse.tex}
-  \caption{RMSE of the nodal temperature from the GP with respect to FEM.}
-  \label{rmse}
+    \input{err_rmse_matern32.tex}
+  \caption{Regret and RMSE of the nodal temperature from the GP with respect to FEM using matern 32 kernel.}
+  \label{err_rmse_matern32}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[ht]
   \centering
-    \input{err_rmse.tex}
-  \caption{Regret and RMSE of the nodal temperature from the GP with respect to FEM.}
-  \label{err_rmse}
+    \input{err_rmse_matern52.tex}
+  \caption{Regret and RMSE of the nodal temperature from the GP with respect to FEM using matern 52 kernel.}
+  \label{err_rmse_matern52}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[ht]
   \centering
-    \input{std.tex}
-  \caption{STD of the mean temperature from the GP with respect to FEM.}
-  \label{std}
+    \input{std1.tex}
+  \caption{Error and 2STD of the mean temperature for experiment 1}
+  \label{std1}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[ht]
   \centering
     \input{std2.tex}
-  \caption{Error and STD of the mean temperature for length-scale = 5.0}
+  \caption{Error and 2STD of the mean temperature for experiment 2}
   \label{std2}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+    \input{std3.tex}
+  \caption{Error and 2STD of the mean temperature for experiment 3}
+  \label{std3}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+    \input{std4.tex}
+  \caption{Error and 2STD of the mean temperature for experiment 4}
+  \label{std4}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+    \input{std5.tex}
+  \caption{Error and 2STD of the mean temperature for experiment 5}
+  \label{std5}
 \end{figure}
 
 \end{document}

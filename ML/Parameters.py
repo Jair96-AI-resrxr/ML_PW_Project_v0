@@ -28,13 +28,15 @@ p_input = 1 # Number of random points in the domain
 # l: Length Scale of the kernels (has to do with the dimensions of the square!)
 # noise_std: The noise we add when we compute the GP posterior
 
+mean_prior = 48.0 # Mean of the prior in the first iteration
+
 # These are the hyperparameters for several experiments
 
-theta_experiments = np.array([[1.0,1.0,5e-3],
-                              [1.0,5.0,5e-3],
-                             [1.0,10.0,5e-3],
-                             [1.0,20.0,5e-3],
-                             [1.0,40.0,5e-3]])
+theta_experiments = np.array([[36.0,5.0,5e-3],
+                              [36.0,9.0,5e-3],
+                             [36.0,14.0,5e-3],
+                             [36.0,19.0,5e-3],
+                             [36.0,24.0,5e-3]])
 
 # Kernel: You can choose these names
          # rbf
@@ -43,7 +45,7 @@ theta_experiments = np.array([[1.0,1.0,5e-3],
          # periodic
          # matern32
          # matern52
-KernelName = "matern52"
+KernelName = "rbf"
 
 # Convergence criteria
 # The loop in Main is going to stop when std_yref (see Main) reaches this value

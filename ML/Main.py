@@ -3,7 +3,7 @@ See the file run.sh to run this code
 """
 import numpy as np
 import random
-from Parameters import theta_experiments,KernelName,tolerance,SEED
+from Parameters import theta_experiments,KernelName,tolerance,SEED,mean_prior
 from LoadData import nodes,yrefFEM
 from InitialObservations import InitialData
 from GPPosterior import MyGP_pos
@@ -54,9 +54,9 @@ for j in range(n_exp):
 
         VTKfilename = f"Results/Experiment{j}_GP{i}.vtk"
 
-        # Write the posterior in a VTK file
-        WriteVTK(x_star,mu,VTKfilename,obs)
-
+        # Write the posterior in a VTK file        
+        WriteVTK(x_star,mu,y_star,VTKfilename,obs)
+        
         # Calculate the best set of nodes and the worst one
         p,worstx,worsty = LargestError(x_star,y_star,mu)
         p_all.append(p) # Percentaje of best nodes from mu
@@ -91,8 +91,6 @@ for j in range(n_exp):
         std_yref = np.sqrt(var_yref)
         lower = mu_yref - 1.96 * std_yref
         upper = mu_yref + 1.96 * std_yref
-        #print(f"Average temperature: {mu_yref:.4f}")
-        #print(f"95% credible interval: [{lower:.4f}, {upper:.4f}]")
 
         # Compute the absolute error of the reference output (Simple Regret)
         error_yref.append(abs(mu_yref - yrefFEM))

@@ -2,7 +2,7 @@
 source ~/Downloads/.venv/bin/activate 
 
 rm -r Results/Experiment*
-rm -r Results/error*
+rm Results/statistics.dat
 
 python Main.py
 # paraview

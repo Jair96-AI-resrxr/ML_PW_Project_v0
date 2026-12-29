@@ -1,8 +1,11 @@
-gnuplot error.plt
-gnuplot rmse.plt
-gnuplot err_rmse.plt
-gnuplot std.plt
+gnuplot err_rmse_rbf.plt
+gnuplot err_rmse_matern32.plt
+gnuplot err_rmse_matern52.plt
+gnuplot std1.plt
 gnuplot std2.plt
+gnuplot std3.plt
+gnuplot std4.plt
+gnuplot std5.plt
 cd TexFiles
 pdflatex document.tex
 open document.pdf
